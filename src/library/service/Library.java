@@ -1,15 +1,18 @@
+package library.service;
+
+import library.repository.DatabaseHandler;
+import library.model.Book;
+import library.model.Reader;
+import library.model.nameColumnsReaders;
+import library.model.nameColumnsBooks;
+import library.exception.*;
+
 import java.util.*;
-import java.util.function.Predicate;
 
 public class Library {
-    List<Book> books = new ArrayList<Book>();
-    List<Reader> readers = new ArrayList<Reader>();
     DatabaseHandler db = new DatabaseHandler();
 
-    Library(List<Book> books, List<Reader> readers) {
-        this.books = books;
-        this.readers = readers;
-    }
+    public Library() {    }
 
     public void addBook() {
         Scanner in = new Scanner(System.in);
@@ -41,7 +44,7 @@ public class Library {
     }
 
     public Reader findReader(nameColumnsReaders nameColumnsReaders, String findValue) throws ReaderNotFoundException {
-        return db.findReader(nameColumnsReaders,  findValue);
+        return db.findReader(nameColumnsReaders, findValue);
     }
 
     public List<Book> sortedForKey(nameColumnsBooks sortKey) {
@@ -66,7 +69,7 @@ public class Library {
         return db.showAllBooks();
     }
 
-    public List<Reader> showAllReader(){
+    public List<Reader> showAllReader() {
         return db.showAllReaders();
     }
 }

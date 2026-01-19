@@ -1,3 +1,5 @@
+package library.model;
+
 import java.util.List;
 
 public class Reader {
@@ -6,7 +8,7 @@ public class Reader {
     private final String email;
     private List<Book> books;
 
-    Reader(int id, String name, String email, List<Book> listBooks) {
+    public Reader(int id, String name, String email, List<Book> listBooks) {
         this.id = id;
         this.name = name;
         this.email = email;

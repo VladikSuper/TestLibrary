@@ -1,4 +1,6 @@
-class BookNotFoundException extends Exception {
+package library.exception;
+
+public class BookNotFoundException extends Exception {
 
     public BookNotFoundException(String message) {
         super(message);

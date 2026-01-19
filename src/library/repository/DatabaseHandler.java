@@ -1,3 +1,14 @@
+package library.repository;
+
+import library.db.DatabaseConnection;
+import library.exception.BookIsMissingException;
+import library.exception.BookNotFoundException;
+import library.exception.ReaderNotFoundException;
+import library.model.Book;
+import library.model.Reader;
+import library.model.nameColumnsBooks;
+import library.model.nameColumnsReaders;
+
 import java.sql.*;
 import java.util.*;
 
@@ -38,10 +49,8 @@ public class DatabaseHandler {
         String temp;
 
         switch (columnName) {
-            case nameColumnsBooks.TITLE -> temp = "title";
-            case nameColumnsBooks.AUTHOR -> temp = "author";
-            case nameColumnsBooks.YEAR -> temp = "year_of_publication";
-            case nameColumnsBooks.GENRE -> temp = "genre";
+            case nameColumnsReaders.NAME -> temp = "name";
+            case nameColumnsReaders.EMAIL -> temp = "email";
             default -> temp = "id";
         }
 
@@ -200,7 +209,7 @@ public class DatabaseHandler {
     public List<Reader> showAllReaders() {
         List<Reader> readers = new ArrayList<>();
 
-        String query = "SELECT readers.name, readers.email FROM readers";
+        String query = "SELECT * FROM readers";
 
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              Statement stmt = conn.createStatement();
@@ -219,7 +228,7 @@ public class DatabaseHandler {
     public List<Book> showAllBooks() {
         List<Book> books = new ArrayList<>();
 
-        String query = "SELECT books.title, books.author, books.year_of_publication, books.genre from books";
+        String query = "SELECT * from books";
 
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              Statement stmt = conn.createStatement();

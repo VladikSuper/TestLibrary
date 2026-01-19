@@ -1,8 +1,19 @@
+package library;
+
+import library.exception.BookIsMissingException;
+import library.exception.BookNotFoundException;
+import library.exception.ReaderNotFoundException;
+import library.model.Book;
+import library.model.Reader;
+import library.model.nameColumnsBooks;
+import library.model.nameColumnsReaders;
+import library.service.Library;
+
 import java.util.*;
 
 public class Main {
     private static Scanner scanner = new Scanner(System.in);
-    private static Library library;
+    private static Library library = new Library();
 
     public static void main(String[] args) {
 
@@ -51,9 +62,8 @@ public class Main {
         System.out.println("5. Вернуть книгу от читателя");
         System.out.println("6. Сортировать книги");
         System.out.println("7. Показать всех авторов");
-        System.out.println("8. Показать самую популярную книгу");
-        System.out.println("9. Показать все книги в библиотеке");
-        System.out.println("10. Показать всех читателей");
+        System.out.println("8. Показать все книги в библиотеке");
+        System.out.println("9. Показать всех читателей");
         System.out.println("0. Выход");
         System.out.print("Ваш выбор: ");
     }
@@ -204,12 +214,13 @@ public class Main {
     }
 
     private static void showAllBooks() {
+        List<Book> books = library.showAllBooks();
         System.out.println("\n=== Все книги в библиотеке ===");
-        if (library.books.isEmpty()) {
+        if (books.isEmpty()) {
             System.out.println("В библиотеке нет книг.");
         } else {
-            for (int i = 0; i < library.books.size(); i++) {
-                Book book = library.books.get(i);
+            for (int i = 0; i < books.size(); i++) {
+                Book book = books.get(i);
                 System.out.print((i + 1) + ". ");
                 book.printBookInLine();
             }
@@ -217,12 +228,13 @@ public class Main {
     }
 
     private static void showAllReaders() {
+        List<Reader> readers = library.showAllReader();
         System.out.println("\n=== Все читатели ===");
-        if (library.readers.isEmpty()) {
+        if (readers.isEmpty()) {
             System.out.println("В библиотеке нет читателей.");
         } else {
-            for (int i = 0; i < library.readers.size(); i++) {
-                Reader reader = library.readers.get(i);
+            for (int i = 0; i < readers.size(); i++) {
+                Reader reader = readers.get(i);
                 System.out.println((i + 1) + ". " + reader.getName() + " (" + reader.getEmail() + ") - книг: " + reader.getListBooks().size());
             }
         }

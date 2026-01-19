@@ -1,3 +1,5 @@
+package library.model;
+
 public class Book {
     private int id;
     private final String title;

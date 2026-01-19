@@ -1,4 +1,6 @@
-class ReaderNotFoundException extends Exception {
+package library.exception;
+
+public class ReaderNotFoundException extends Exception {
 
     public ReaderNotFoundException(String message) {
         super(message);
